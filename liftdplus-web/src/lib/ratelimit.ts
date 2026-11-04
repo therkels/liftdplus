@@ -23,3 +23,21 @@ export const feedbackRatelimit = new Ratelimit({
   limiter: Ratelimit.slidingWindow(10, '1 h'),
   prefix: 'rl:feedback',
 })
+
+/** Fail-open rate limit: Redis errors/timeouts allow the request. Caps wait at ~1s. */
+export async function safeLimit(
+  limiter: Ratelimit,
+  key: string
+): Promise<{ success: boolean }> {
+  try {
+    return await Promise.race([
+      limiter.limit(key),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Rate limit check timed out')), 1000)
+      ),
+    ])
+  } catch (err) {
+    console.warn('Rate limit check failed open:', err)
+    return { success: true }
+  }
+}

@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/utils/supabase/admin'
-import { feedbackRatelimit } from '@/lib/ratelimit'
+import { feedbackRatelimit, safeLimit } from '@/lib/ratelimit'
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for') ?? 'anonymous'
-  const { success } = await feedbackRatelimit.limit(ip)
+  const { success } = await safeLimit(feedbackRatelimit, ip)
   if (!success) {
     return new Response('Too many requests', { status: 429 })
   }

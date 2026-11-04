@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
-import { magicLinkRatelimit } from '@/lib/ratelimit'
+import { magicLinkRatelimit, safeLimit } from '@/lib/ratelimit'
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for') ?? 'anonymous'
-  const { success } = await magicLinkRatelimit.limit(ip)
+  const { success } = await safeLimit(magicLinkRatelimit, ip)
   if (!success) {
     return new Response('Too many requests', { status: 429 })
   }
