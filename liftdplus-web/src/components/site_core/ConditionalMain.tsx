@@ -6,7 +6,7 @@ interface ConditionalMainProps {
   children: React.ReactNode;
 }
 
-const MARKETING_ROUTES = ["/about", "/faq", "/privacy", "/terms", "/results"];
+const MARKETING_ROUTES = ["/about", "/faq", "/privacy", "/terms", "/results", "/pilot"];
 
 export default function ConditionalMain({ children }: ConditionalMainProps) {
   const pathname = usePathname();

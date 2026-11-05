@@ -61,7 +61,8 @@ export async function updateSession(request: NextRequest) {
       !pathname.startsWith("/auth") &&
       !pathname.startsWith("/api") &&
       !pathname.startsWith("/results") &&
-      !pathname.startsWith("/thanks")
+      !pathname.startsWith("/thanks") &&
+      !pathname.startsWith("/pilot")
     ) {
       try {
         const { data: profileRow, error: profileError } = await supabase
@@ -106,7 +107,8 @@ export async function updateSession(request: NextRequest) {
       !pathname.startsWith("/getting-started") &&
       !pathname.startsWith("/onboarding") &&
       !pathname.startsWith("/results") &&
-      !pathname.startsWith("/thanks")
+      !pathname.startsWith("/thanks") &&
+      !pathname.startsWith("/pilot")
     ) {
       // no user, potentially respond by redirecting the user to the login page
       const url = request.nextUrl.clone();
