@@ -322,7 +322,8 @@
   font-weight: 700;
 }
 
-.form input {
+.form input,
+.form select {
   height: 48px;
   border: 1px solid #a9b5b0;
   border-radius: 10px;
@@ -333,10 +334,31 @@
   color: var(--ink);
 }
 
-.form input:focus {
+.form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235B6670' d='M1.4 0L6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form input:focus,
+.form select:focus {
   outline: 2px solid var(--green);
   outline-offset: 1px;
   border-color: var(--green);
+}
+
+.cityStateRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 400px) {
+  .cityStateRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 .formSubmit {

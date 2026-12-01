@@ -44,7 +44,7 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
         <div className={styles.wrap}>
           <img
             className={styles.logo}
-            src="/logos/04 LIFTD+ Logo - White.png"
+            src="/logos/liftd-logo-white.png"
             alt="LIFTD+"
             width={112}
             height={28}
@@ -156,9 +156,8 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
               LIFTD+ · Ann Arbor, Michigan
             </p>
             <p className={styles.body}>
-              I&apos;m building LIFTD+ here in Ann Arbor. I&apos;m starting with
-              Michigan stores so I can work with your team in person and shape this
-              around what you actually need.
+              I&apos;m starting with Michigan stores so I can work with your team
+              in person and shape this around what you actually need.
             </p>
           </div>
         </div>
@@ -181,12 +180,6 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
             utmCampaign={searchParams?.utm_campaign}
             schedulingUrl={schedulingUrl}
           />
-
-          <p className={styles.small}>
-            <Link href="/privacy" className={styles.privacyLink}>
-              Privacy policy
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -238,6 +231,8 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
           <p className={styles.p}>
             Built in Ann Arbor, Michigan ·{" "}
             <a href="mailto:erin@liftdplus.com">erin@liftdplus.com</a>
+            {" · "}
+            <Link href="/privacy">Privacy policy</Link>
           </p>
         </div>
       </footer>
