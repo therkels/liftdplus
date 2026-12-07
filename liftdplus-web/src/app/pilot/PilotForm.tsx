@@ -256,6 +256,9 @@ export default function PilotForm({
           href={schedulingUrl || "#"}
           target="_blank"
           rel="noopener"
+          onClick={() => {
+            window.gtag?.("event", "pilot_schedule_clicked");
+          }}
         >
           Pick a time
         </a>

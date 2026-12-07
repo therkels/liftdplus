@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import Link from "next/link";
 import PilotForm from "./PilotForm";
+import PilotHeroCta from "./PilotHeroCta";
+import PilotScrollTracker from "./PilotScrollTracker";
 import PilotSlideshow from "./PilotSlideshow";
 import styles from "./pilot.module.css";
 
@@ -39,6 +41,7 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
 
   return (
     <div className={`${styles.page} ${fraunces.variable} ${nunito.variable}`}>
+      <PilotScrollTracker />
       {/* 1. HERO */}
       <section className={styles.dark}>
         <div className={styles.wrap}>
@@ -61,9 +64,7 @@ export default function PilotPage({ searchParams }: PilotPageProps) {
             Customers get a personalized starting guide. You see what they&apos;re
             looking for.
           </p>
-          <a className={styles.btn} href="#pilot-form">
-            Book a pilot call
-          </a>
+          <PilotHeroCta />
           <PilotSlideshow className={styles.slidesMarginTop}>
             <img
               src="/images/slides/hero-1.webp"
